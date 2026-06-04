@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desafio Interativo - Ângulo do Relógio</title>
+  <link rel="stylesheet" href="style_p2.css">
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <header class="hero-preambulo">
+        <div class="hero-selo">
+          <div class="hero-selo-anel">
+            <img class="hero-selo-logo" src="./logo.png" alt="Logo Professor da Esquina">
+          </div>
+        </div>
+
+        <div class="hero-conteudo">
+          <p class="hero-kicker">Geometria em Movimento</p>
+          <h1><span class="hero-titulo-topo">Problemas com</span> <span class="hero-titulo-destaque">Relógio Analógico</span></h1>
+          <h2>Desafio Interativo: Menor Ângulo entre Ponteiros</h2>
+          <p class="hero-faixa">Atualize o horário, observe os ponteiros e descubra a medida do menor ângulo.</p>
+        </div>
+
+        <div class="hero-ilustracao" aria-hidden="true">
+          <div class="hero-anel"></div>
+          <div class="hero-centro"></div>
+          <div class="hero-ponteiro hero-ponteiro-hora"></div>
+          <div class="hero-ponteiro hero-ponteiro-minuto"></div>
+        </div>
+      </header>
+
+      <div class="problema">
+        <p id="enunciado">Carregando problema...</p>
+
+        <div id="figura-problema" class="problema-ilustracao" aria-label="Ilustração dinâmica do relógio">
+          <svg id="relogio-svg" viewBox="0 0 320 320" role="img" aria-labelledby="relogio-titulo relogio-descricao">
+            <title id="relogio-titulo">Relógio analógico interativo</title>
+            <desc id="relogio-descricao">Relógio com ponteiros variáveis e destaque do menor ângulo entre hora e minuto.</desc>
+
+            <defs>
+              <radialGradient id="face-gradiente" cx="50%" cy="38%" r="70%">
+                <stop offset="0%" stop-color="#fffdf7"></stop>
+                <stop offset="100%" stop-color="#efe3c9"></stop>
+              </radialGradient>
+              <linearGradient id="aro-gradiente" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#11422c"></stop>
+                <stop offset="100%" stop-color="#061d10"></stop>
+              </linearGradient>
+              <linearGradient id="arco-gradiente" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#d18e00"></stop>
+                <stop offset="100%" stop-color="#8b1e33"></stop>
+              </linearGradient>
+              <filter id="sombra-relogio" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000000" flood-opacity="0.2"></feDropShadow>
+              </filter>
+            </defs>
+
+            <circle class="relogio-aura" cx="160" cy="160" r="136"></circle>
+            <circle class="relogio-aro" cx="160" cy="160" r="126"></circle>
+            <circle class="relogio-face" cx="160" cy="160" r="114"></circle>
+
+            <g id="relogio-marcadores" aria-hidden="true"></g>
+            <g id="relogio-numeros" aria-hidden="true"></g>
+
+            <path id="relogio-arco-menor" class="relogio-arco-menor" d=""></path>
+            <path id="relogio-arco-brilho" class="relogio-arco-brilho" d=""></path>
+
+            <g id="relogio-ponteiros">
+              <line id="ponteiro-minuto-sombra" class="ponteiro-sombra ponteiro-sombra-minuto" x1="160" y1="160" x2="160" y2="66"></line>
+              <line id="ponteiro-hora-sombra" class="ponteiro-sombra ponteiro-sombra-hora" x1="160" y1="160" x2="160" y2="94"></line>
+              <line id="ponteiro-minuto" class="ponteiro-minuto" x1="160" y1="160" x2="160" y2="66"></line>
+              <line id="ponteiro-hora" class="ponteiro-hora" x1="160" y1="160" x2="160" y2="94"></line>
+              <circle id="ponteiro-minuto-ponta" class="ponteiro-ponta ponteiro-ponta-minuto" cx="160" cy="66" r="3.8"></circle>
+              <circle id="ponteiro-hora-ponta" class="ponteiro-ponta ponteiro-ponta-hora" cx="160" cy="94" r="4.6"></circle>
+            </g>
+
+            <circle class="relogio-centro-externo" cx="160" cy="160" r="12"></circle>
+            <circle class="relogio-centro-interno" cx="160" cy="160" r="5"></circle>
+
+            <g id="relogio-gabarito" class="relogio-gabarito" aria-live="polite">
+              <rect id="relogio-gabarito-fundo" x="62" y="272" width="196" height="30" rx="15"></rect>
+              <text id="relogio-gabarito-texto" class="relogio-gabarito-texto" x="160" y="291" text-anchor="middle">Menor ângulo: 127°</text>
+            </g>
+
+            <text id="relogio-angulo-texto" class="relogio-angulo-texto" x="160" y="124" text-anchor="middle"></text>
+            <text id="relogio-hora-digital" class="relogio-hora-digital" x="160" y="46" text-anchor="middle">04:46</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="painel-valores">
+        <label for="hora">Hora:</label>
+        <input type="number" id="hora" value="4" min="1" max="12">
+
+        <label for="minuto">Minutos:</label>
+        <input type="number" id="minuto" value="46" min="0" max="59">
+
+        <button type="button" onclick="atualizarProblema()">Atualizar horário</button>
+        <button type="button" onclick="sortearProblema()">Sortear horário</button>
+      </div>
+
+      <div class="resposta-area">
+        <label for="resposta">Digite sua resposta em graus:</label>
+        <input type="number" id="resposta" placeholder="Ex.: 127" step="0.1" min="0" max="180">
+        <button type="button" onclick="verificarResposta()">Verificar resposta</button>
+      </div>
+
+      <div class="botoes-ajuda">
+        <button type="button" onclick="mostrarDica1()">Dica 1</button>
+        <button type="button" onclick="mostrarDica2()">Dica 2</button>
+        <button type="button" onclick="mostrarResolucao()">Ver resolução</button>
+      </div>
+
+      <div id="feedback" class="feedback"></div>
+      <div id="dicas" class="dicas"></div>
+      <div id="resolucao" class="resolucao"></div>
+    </section>
+  </main>
+
+  <script src="script_p2.js"></script>
+</body>
+</html>
